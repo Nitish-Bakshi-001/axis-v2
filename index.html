@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Axis & Pillar Real Estate — Premium UAE Property Consultancy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;1,9..144,200;1,9..144,300;1,9..144,400&family=Outfit:wght@200;300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ivory:    #F7F1E8;
+  --ivory-2:  #EFE7D8;
+  --ivory-3:  #E5D9C6;
+  --espresso: #1A0E06;
+  --espresso-2:#2C1A0E;
+  --espresso-3:#3D2615;
+  --copper:   #B5692A;
+  --copper-lt: #C97F42;
+  --copper-pale:#D9A878;
+  --sage:     #6B7F6A;
+  --sage-lt:  #8A9E89;
+  --sand:     #C4A882;
+  --sand-lt:  #D4BCA0;
+  --text:     #1A0E06;
+  --text-2:   #4A3728;
+  --text-3:   #7A6555;
+  --border:   rgba(181,105,42,0.18);
+  --border-2: rgba(181,105,42,0.08);
+  --shadow:   rgba(26,14,6,0.10);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--ivory);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── GRAIN TEXTURE ── */
+body::before {
+  content:''; position:fixed; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9990; opacity: 0.6;
+}
+
+/* ── CURSOR ── */
+#cur { position:fixed; width:8px; height:8px; background:var(--copper); border-radius:50%; pointer-events:none; z-index:9995; transform:translate(-50%,-50%); transition:transform 0.1s; }
+#cur-ring { position:fixed; width:32px; height:32px; border:1.5px solid var(--copper); border-radius:50%; pointer-events:none; z-index:9994; transform:translate(-50%,-50%); transition:all 0.15s ease; }
+#cur.big { transform:translate(-50%,-50%) scale(3); background:rgba(181,105,42,0.25); }
+#cur-ring.big { transform:translate(-50%,-50%) scale(1.6); border-color:var(--copper); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width:2px; }
+::-webkit-scrollbar-track { background:var(--ivory-2); }
+::-webkit-scrollbar-thumb { background:var(--copper); }
+
+/* ══════════════════════════════
+   NAV
+══════════════════════════════ */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  padding:0 5vw;
+  display:flex; align-items:center; justify-content:space-between;
+  height:84px;
+  transition:all 0.4s ease;
+}
+nav.up {
+  background:rgba(247,241,232,0.94);
+  backdrop-filter:blur(24px);
+  height:64px;
+  border-bottom:1px solid var(--border);
+  box-shadow:0 2px 40px var(--shadow);
+}
+.logo-wrap { display:flex; align-items:center; gap:14px; text-decoration:none; }
+.logo-emblem {
+  width:38px; height:38px;
+  border:1.5px solid var(--copper);
+  display:flex; align-items:center; justify-content:center;
+  position:relative;
+}
+.logo-emblem::before {
+  content:''; position:absolute;
+  width:20px; height:20px;
+  border:1px solid rgba(181,105,42,0.35);
+}
+.logo-emblem svg { width:16px; height:16px; }
+.logo-text { }
+.logo-main {
+  font-family:'Fraunces', serif;
+  font-size:1.05rem; font-weight:300; letter-spacing:0.08em;
+  color:var(--espresso); line-height:1;
+}
+.logo-main em { font-style:italic; color:var(--copper); }
+.logo-sub {
+  font-size:0.48rem; font-weight:600; letter-spacing:0.35em;
+  text-transform:uppercase; color:var(--text-3);
+}
+.nav-links { display:flex; align-items:center; gap:2.4rem; list-style:none; }
+.nav-links a {
+  font-size:0.7rem; font-weight:500; letter-spacing:0.12em;
+  text-transform:uppercase; color:var(--text-2);
+  text-decoration:none; transition:color 0.3s;
+  position:relative;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-4px; left:0; width:0; height:1.5px;
+  background:var(--copper); transition:width 0.3s ease;
+}
+.nav-links a:hover { color:var(--copper); }
+.nav-links a:hover::after { width:100%; }
+.nav-btn {
+  padding:10px 26px;
+  background:var(--espresso);
+  color:var(--ivory) !important;
+  font-weight:500 !important;
+  transition:all 0.35s ease !important;
+}
+.nav-btn::after { display:none !important; }
+.nav-btn:hover { background:var(--copper) !important; color:var(--ivory) !important; }
+.hamburger {
+  display:none; flex-direction:column; gap:5px;
+  background:none; border:none; cursor:none; padding:4px;
+}
+.hamburger span { display:block; width:22px; height:1.5px; background:var(--espresso); transition:all 0.3s; }
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+.hero {
+  min-height:100vh;
+  display:grid; grid-template-columns:1fr 1fr;
+  position:relative; overflow:hidden;
+}
+.hero-left {
+  background:var(--espresso);
+  display:flex; flex-direction:column; justify-content:flex-end;
+  padding:160px 6vw 7vw 8vw;
+  position:relative; overflow:hidden;
+}
+.hero-left::before {
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse at 10% 80%, rgba(181,105,42,0.12) 0%, transparent 55%),
+    repeating-linear-gradient(
+      45deg,
+      transparent, transparent 50px,
+      rgba(181,105,42,0.018) 50px, rgba(181,105,42,0.018) 51px
+    );
+}
+.hero-ornament {
+  position:absolute; top:5rem; left:5vw;
+  width:180px; height:180px;
+  border:1px solid rgba(181,105,42,0.12);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  animation:spinSlow 30s linear infinite;
+}
+.hero-ornament::before {
+  content:''; position:absolute;
+  width:140px; height:140px;
+  border:1px dashed rgba(181,105,42,0.1);
+  border-radius:50%;
+}
+@keyframes spinSlow { to { transform:rotate(360deg); } }
+.hero-ornament-inner {
+  font-family:'Fraunces', serif;
+  font-size:0.55rem; font-weight:300; letter-spacing:0.4em;
+  text-transform:uppercase; color:rgba(181,105,42,0.4);
+  transform:rotate(0deg);
+  animation:counterSpin 30s linear infinite;
+}
+@keyframes counterSpin { to { transform:rotate(-360deg); } }
+
+.hero-eyebrow {
+  display:flex; align-items:center; gap:12px; margin-bottom:2rem;
+  animation:fadeSlide 1s cubic-bezier(.16,1,.3,1) 0.4s both;
+}
+.eyebrow-dash { width:32px; height:1px; background:var(--copper); }
+.eyebrow-label {
+  font-size:0.6rem; font-weight:600; letter-spacing:0.4em;
+  text-transform:uppercase; color:var(--copper);
+}
+.hero-heading {
+  font-family:'Fraunces', serif;
+  font-size:clamp(3rem,5.5vw,5.2rem);
+  font-weight:200; line-height:1.05;
+  color:var(--ivory);
+  margin-bottom:2rem;
+  animation:fadeSlide 1s cubic-bezier(.16,1,.3,1) 0.6s both;
+}
+.hero-heading em {
+  font-style:italic;
+  font-weight:300;
+  color:var(--copper-pale);
+  display:block;
+}
+.hero-sub {
+  font-size:0.82rem; line-height:2;
+  color:rgba(247,241,232,0.5);
+  max-width:420px; margin-bottom:3rem;
+  animation:fadeSlide 1s cubic-bezier(.16,1,.3,1) 0.8s both;
+}
+.hero-ctas {
+  display:flex; gap:1rem; flex-wrap:wrap;
+  animation:fadeSlide 1s cubic-bezier(.16,1,.3,1) 1s both;
+}
+@keyframes fadeSlide {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.btn-a {
+  display:inline-flex; align-items:center; gap:12px;
+  padding:15px 32px;
+  background:var(--copper);
+  color:var(--ivory);
+  font-family:'Outfit',sans-serif;
+  font-size:0.68rem; font-weight:600; letter-spacing:0.15em;
+  text-transform:uppercase; text-decoration:none;
+  transition:all 0.35s ease; position:relative; overflow:hidden;
+}
+.btn-a::before {
+  content:''; position:absolute; inset:0;
+  background:var(--copper-lt);
+  transform:translateY(101%);
+  transition:transform 0.35s ease;
+}
+.btn-a:hover::before { transform:translateY(0); }
+.btn-a span, .btn-a svg { position:relative; z-index:1; }
+.btn-b {
+  display:inline-flex; align-items:center; gap:10px;
+  padding:14px 28px;
+  border:1px solid rgba(247,241,232,0.2);
+  color:rgba(247,241,232,0.7);
+  font-family:'Outfit',sans-serif;
+  font-size:0.68rem; font-weight:500; letter-spacing:0.15em;
+  text-transform:uppercase; text-decoration:none;
+  transition:all 0.35s ease;
+}
+.btn-b:hover { border-color:var(--copper); color:var(--copper-pale); }
+
+.hero-right {
+  background:var(--ivory-2);
+  display:flex; flex-direction:column;
+  justify-content:flex-end;
+  padding:0;
+  position:relative; overflow:hidden;
+}
+.hero-right-top {
+  flex:1; display:flex; align-items:center; justify-content:center;
+  padding:160px 5vw 3rem;
+  position:relative;
+}
+/* Big decorative architecture line art */
+.arch-art {
+  width:100%; max-width:380px;
+  position:relative;
+}
+.arch-art svg { width:100%; height:auto; }
+
+.hero-stats-row {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--border);
+  animation:fadeSlide 1s cubic-bezier(.16,1,.3,1) 1.2s both;
+}
+.hero-stat {
+  padding:2.2rem 2rem;
+  border-right:1px solid var(--border);
+  position:relative;
+}
+.hero-stat:last-child { border-right:none; }
+.hero-stat-num {
+  font-family:'Fraunces', serif;
+  font-size:2.4rem; font-weight:200; color:var(--espresso);
+  line-height:1; margin-bottom:0.4rem;
+}
+.hero-stat-num sup { font-size:0.45em; vertical-align:super; }
+.hero-stat-label {
+  font-size:0.6rem; font-weight:600; letter-spacing:0.2em;
+  text-transform:uppercase; color:var(--text-3);
+}
+.hero-stat::before {
+  content:''; position:absolute; top:0; left:0;
+  width:0; height:2px; background:var(--copper);
+  transition:width 0.6s ease;
+}
+.hero-stat:hover::before { width:100%; }
+.hero-scroll-hint {
+  position:absolute; bottom:2.5rem; left:50%;
+  transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  z-index:10; animation:fadeSlide 1s ease 1.5s both;
+}
+.scroll-bar { width:1px; height:50px; background:linear-gradient(to bottom, var(--copper), transparent); animation:pulse 2s ease infinite; }
+@keyframes pulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+.scroll-lbl { font-size:0.52rem; font-weight:600; letter-spacing:0.3em; text-transform:uppercase; color:var(--text-3); writing-mode:vertical-rl; transform:rotate(180deg); }
+
+/* ══════════════════════════════
+   TICKER BAND
+══════════════════════════════ */
+.band {
+  background:var(--copper);
+  padding:11px 0; overflow:hidden;
+}
+.band-track {
+  display:flex; width:max-content;
+  animation:tick 28s linear infinite;
+}
+@keyframes tick { to { transform:translateX(-50%); } }
+.band-item {
+  display:flex; align-items:center; gap:1.2rem; padding:0 2.2rem;
+  font-size:0.6rem; font-weight:600; letter-spacing:0.22em;
+  text-transform:uppercase; color:var(--ivory); white-space:nowrap;
+}
+.band-sep { width:3px; height:3px; background:rgba(247,241,232,0.4); border-radius:50%; }
+
+/* ══════════════════════════════
+   SHARED SECTION
+══════════════════════════════ */
+.si { max-width:1340px; margin:0 auto; padding:0 5vw; }
+.reveal { opacity:0; transform:translateY(24px); transition:opacity 0.75s ease, transform 0.75s ease; }
+.reveal.on { opacity:1; transform:translateY(0); }
+.d1{transition-delay:0.08s} .d2{transition-delay:0.16s} .d3{transition-delay:0.24s} .d4{transition-delay:0.32s}
+
+.sh { margin-bottom:4.5rem; }
+.s-eye {
+  display:flex; align-items:center; gap:12px; margin-bottom:1.4rem;
+}
+.s-eye-line { width:28px; height:1px; background:var(--copper); }
+.s-eye-txt {
+  font-size:0.6rem; font-weight:600; letter-spacing:0.38em;
+  text-transform:uppercase; color:var(--copper);
+}
+.s-title {
+  font-family:'Fraunces', serif;
+  font-size:clamp(1.9rem,3.2vw,3rem);
+  font-weight:200; line-height:1.18; color:var(--espresso);
+}
+.s-title em { font-style:italic; color:var(--copper); }
+.s-title-light { color:var(--ivory); }
+.s-title-light em { color:var(--copper-pale); }
+
+/* ══════════════════════════════
+   ABOUT
+══════════════════════════════ */
+.about { padding:130px 0; background:var(--ivory); }
+.about-grid { display:grid; grid-template-columns:5fr 7fr; gap:8vw; align-items:center; }
+.about-vis { position:relative; }
+.a-frame {
+  aspect-ratio:3/4;
+  background:var(--espresso-2);
+  position:relative; overflow:hidden;
+  border:1px solid rgba(181,105,42,0.2);
+}
+.a-frame::after {
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(181,105,42,0.1) 0%, transparent 60%),
+    repeating-linear-gradient(
+      -45deg, transparent, transparent 25px,
+      rgba(181,105,42,0.025) 25px, rgba(181,105,42,0.025) 26px
+    );
+}
+.a-frame-border {
+  position:absolute; inset:18px;
+  border:1px solid rgba(181,105,42,0.12);
+  z-index:1;
+}
+.a-frame-content {
+  position:absolute; bottom:2rem; left:2rem; right:2rem; z-index:2;
+  display:flex; gap:1rem; align-items:flex-end;
+}
+.a-cert {
+  flex:1;
+  background:rgba(247,241,232,0.05);
+  border:1px solid rgba(181,105,42,0.25);
+  padding:1.2rem;
+  backdrop-filter:blur(10px);
+}
+.a-cert-label { font-size:0.52rem; font-weight:600; letter-spacing:0.3em; text-transform:uppercase; color:var(--copper-pale); margin-bottom:0.4rem; }
+.a-cert-val { font-family:'Fraunces',serif; font-size:0.9rem; font-weight:300; color:var(--ivory); }
+/* Corner brackets */
+.bracket-tr {
+  position:absolute; top:-12px; right:-12px;
+  width:50px; height:50px;
+  border-top:2px solid var(--copper);
+  border-right:2px solid var(--copper);
+}
+.bracket-bl {
+  position:absolute; bottom:-12px; left:-12px;
+  width:40px; height:40px;
+  border-bottom:1.5px solid rgba(181,105,42,0.4);
+  border-left:1.5px solid rgba(181,105,42,0.4);
+}
+.a-bg-text {
+  position:absolute; top:50%; right:-0.5rem;
+  transform:translateY(-50%) rotate(90deg);
+  font-family:'Fraunces',serif;
+  font-size:7rem; font-weight:200;
+  color:rgba(26,14,6,0.04);
+  white-space:nowrap; pointer-events:none; user-select:none;
+  z-index:0;
+}
+
+.about-copy { }
+.a-body {
+  font-size:0.85rem; line-height:2.1; color:var(--text-2); margin-bottom:1.4rem;
+}
+.a-body strong { color:var(--espresso); font-weight:500; }
+.a-pillars { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); border:1px solid var(--border); margin-top:2.5rem; }
+.a-pillar {
+  background:var(--ivory); padding:1.6rem 1.8rem;
+  transition:background 0.3s;
+  position:relative;
+}
+.a-pillar:hover { background:var(--ivory-2); }
+.a-pillar-icon {
+  width:36px; height:36px; margin-bottom:0.9rem;
+  display:flex; align-items:center; justify-content:center;
+}
+.a-pillar-icon svg { width:28px; height:28px; }
+.a-pillar-title { font-size:0.78rem; font-weight:600; color:var(--espresso); margin-bottom:0.3rem; }
+.a-pillar-sub { font-size:0.65rem; color:var(--text-3); }
+
+/* ══════════════════════════════
+   SERVICES — horizontal card strip
+══════════════════════════════ */
+.services { padding:0 0 130px; background:var(--ivory); }
+.svc-header-row {
+  display:flex; align-items:flex-end; justify-content:space-between;
+  margin-bottom:4rem; gap:2rem;
+}
+.svc-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1px; background:var(--border-2);
+  border:1px solid var(--border);
+}
+.svc-card {
+  background:var(--ivory);
+  padding:3rem 2.8rem;
+  position:relative; overflow:hidden;
+  transition:background 0.4s ease;
+  cursor:none;
+}
+.svc-card:hover { background:var(--espresso); }
+.svc-card::before {
+  content:''; position:absolute; bottom:0; left:0; right:0;
+  height:0;
+  background:var(--copper);
+  transition:height 0.4s ease;
+  z-index:0;
+}
+.svc-card:hover::before { height:3px; }
+.svc-card-icon {
+  width:56px; height:56px; margin-bottom:2rem;
+  border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  transition:all 0.4s ease;
+  position:relative; z-index:1;
+}
+.svc-card:hover .svc-card-icon {
+  border-color:rgba(181,105,42,0.4);
+  background:rgba(181,105,42,0.1);
+}
+.svc-card-icon svg { width:24px; height:24px; transition:stroke 0.4s; }
+.svc-card-num {
+  position:absolute; top:2rem; right:2.5rem;
+  font-family:'Fraunces',serif; font-size:4rem; font-weight:200;
+  color:rgba(26,14,6,0.04);
+  transition:color 0.4s;
+  line-height:1; z-index:0;
+}
+.svc-card:hover .svc-card-num { color:rgba(247,241,232,0.04); }
+.svc-card-name {
+  font-family:'Fraunces',serif;
+  font-size:1.35rem; font-weight:300; color:var(--espresso);
+  margin-bottom:1rem; line-height:1.3;
+  transition:color 0.4s; position:relative; z-index:1;
+}
+.svc-card:hover .svc-card-name { color:var(--ivory); }
+.svc-card-desc {
+  font-size:0.74rem; line-height:2; color:var(--text-3);
+  margin-bottom:2rem; transition:color 0.4s; position:relative; z-index:1;
+}
+.svc-card:hover .svc-card-desc { color:rgba(239,231,216,0.6); }
+.svc-link {
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:0.62rem; font-weight:600; letter-spacing:0.18em;
+  text-transform:uppercase; color:var(--copper);
+  text-decoration:none; position:relative; z-index:1;
+  transition:gap 0.3s, color 0.4s;
+}
+.svc-card:hover .svc-link { color:var(--copper-pale); }
+.svc-link:hover { gap:14px; }
+.svc-link svg { width:13px; height:13px; stroke:currentColor; fill:none; stroke-width:2; }
+.svc-card:hover .svc-card-icon svg { stroke:var(--copper-pale); }
+
+/* ══════════════════════════════
+   FEATURES / WHY — dark section
+══════════════════════════════ */
+.why { padding:130px 0; background:var(--espresso); position:relative; overflow:hidden; }
+.why::before {
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(181,105,42,0.08) 0%, transparent 55%),
+    repeating-linear-gradient(
+      60deg, transparent, transparent 70px,
+      rgba(181,105,42,0.018) 70px, rgba(181,105,42,0.018) 71px
+    );
+}
+.why-grid { display:grid; grid-template-columns:4fr 8fr; gap:8vw; align-items:start; position:relative; z-index:1; }
+.why-sticky { position:sticky; top:120px; }
+.why-desc { font-size:0.82rem; line-height:2.1; color:rgba(247,241,232,0.5); margin-bottom:2.5rem; }
+.btn-c {
+  display:inline-flex; align-items:center; gap:12px;
+  padding:14px 30px;
+  border:1px solid rgba(181,105,42,0.4);
+  color:var(--copper-pale);
+  font-family:'Outfit',sans-serif;
+  font-size:0.65rem; font-weight:600; letter-spacing:0.18em;
+  text-transform:uppercase; text-decoration:none;
+  transition:all 0.35s ease;
+}
+.btn-c:hover { background:var(--copper); border-color:var(--copper); color:var(--ivory); }
+.why-feats { display:flex; flex-direction:column; }
+.why-feat {
+  display:grid; grid-template-columns:auto 1fr auto;
+  gap:2rem; align-items:start;
+  padding:2.4rem 0;
+  border-bottom:1px solid rgba(181,105,42,0.1);
+  cursor:none;
+  transition:padding-left 0.3s;
+}
+.why-feat:first-child { border-top:1px solid rgba(181,105,42,0.1); }
+.why-feat:hover { padding-left:0.8rem; }
+.wf-icon {
+  width:44px; height:44px; flex-shrink:0;
+  border:1px solid rgba(181,105,42,0.2);
+  display:flex; align-items:center; justify-content:center;
+  transition:all 0.3s;
+}
+.why-feat:hover .wf-icon { border-color:var(--copper); background:rgba(181,105,42,0.08); }
+.wf-icon svg { width:20px; height:20px; stroke:var(--copper); fill:none; stroke-width:1.5; }
+.wf-title { font-size:0.88rem; font-weight:600; color:var(--ivory); margin-bottom:0.5rem; }
+.wf-desc { font-size:0.74rem; line-height:1.9; color:rgba(247,241,232,0.45); }
+.wf-num {
+  font-family:'Fraunces',serif; font-size:1.3rem; font-weight:200;
+  color:rgba(181,105,42,0.25); line-height:1; padding-top:2px;
+}
+
+/* ══════════════════════════════
+   MARKETS — tabbed
+══════════════════════════════ */
+.markets { padding:130px 0; background:var(--ivory-2); }
+.mkt-tabs {
+  display:flex; gap:0;
+  border-bottom:1px solid var(--border);
+  margin-bottom:4rem; overflow-x:auto;
+}
+.mkt-tab {
+  padding:0.9rem 2rem;
+  font-family:'Outfit',sans-serif;
+  font-size:0.68rem; font-weight:600; letter-spacing:0.14em;
+  text-transform:uppercase; color:var(--text-3);
+  cursor:none; border:none; background:none;
+  border-bottom:2px solid transparent; margin-bottom:-1px;
+  transition:all 0.3s; white-space:nowrap;
+}
+.mkt-tab.on { color:var(--copper); border-bottom-color:var(--copper); }
+.mkt-tab:hover:not(.on) { color:var(--espresso); }
+.mkt-panel { display:none; }
+.mkt-panel.on { display:grid; grid-template-columns:3fr 2fr; gap:5vw; align-items:center; }
+.mkt-title {
+  font-family:'Fraunces',serif; font-size:2.1rem; font-weight:300;
+  color:var(--espresso); margin-bottom:1.4rem; line-height:1.2;
+}
+.mkt-desc { font-size:0.8rem; line-height:2.1; color:var(--text-2); margin-bottom:2rem; }
+.mkt-metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); }
+.mkt-metric { background:var(--ivory); padding:1.5rem 1.4rem; }
+.mkt-val {
+  font-family:'Fraunces',serif; font-size:1.9rem; font-weight:200;
+  color:var(--copper); line-height:1;
+}
+.mkt-lbl { font-size:0.58rem; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--text-3); margin-top:0.35rem; }
+.mkt-vis {
+  aspect-ratio:3/4; background:var(--espresso-2);
+  border:1px solid rgba(181,105,42,0.15);
+  display:flex; flex-direction:column; justify-content:flex-end;
+  overflow:hidden; position:relative;
+}
+.mkt-vis-art {
+  flex:1; display:flex; align-items:center; justify-content:center;
+  padding:2rem;
+}
+.mkt-vis-art svg { width:80%; height:80%; opacity:0.18; }
+.mkt-vis-label {
+  padding:1.4rem 1.6rem;
+  background:rgba(26,14,6,0.6);
+  border-top:1px solid rgba(181,105,42,0.2);
+  backdrop-filter:blur(10px);
+}
+.mkt-vis-lbl-t { font-size:0.78rem; font-weight:600; color:var(--ivory); margin-bottom:0.2rem; }
+.mkt-vis-lbl-s { font-size:0.6rem; color:var(--copper-pale); }
+
+/* ══════════════════════════════
+   PROCESS
+══════════════════════════════ */
+.process { padding:130px 0; background:var(--ivory); }
+.proc-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--border-2); border:1px solid var(--border); }
+.proc-step {
+  background:var(--ivory); padding:3rem 2.2rem;
+  position:relative; overflow:hidden;
+  transition:background 0.35s;
+}
+.proc-step:hover { background:var(--ivory-2); }
+.proc-step::before {
+  content:''; position:absolute; top:0; left:0; right:0;
+  height:3px; background:var(--copper);
+  transform:scaleX(0); transform-origin:left;
+  transition:transform 0.4s ease;
+}
+.proc-step:hover::before { transform:scaleX(1); }
+.proc-num {
+  font-family:'Fraunces',serif; font-size:3.5rem; font-weight:200;
+  color:rgba(26,14,6,0.06); line-height:1; margin-bottom:1.5rem;
+}
+.proc-icon { margin-bottom:1.2rem; }
+.proc-icon svg { width:28px; height:28px; stroke:var(--copper); fill:none; stroke-width:1.5; }
+.proc-title { font-size:0.82rem; font-weight:600; color:var(--espresso); margin-bottom:0.7rem; }
+.proc-desc { font-size:0.72rem; line-height:2; color:var(--text-3); }
+
+/* ══════════════════════════════
+   TESTIMONIALS
+══════════════════════════════ */
+.testi { padding:130px 0; background:var(--espresso-2); position:relative; overflow:hidden; }
+.testi::before {
+  content:''; position:absolute; inset:0;
+  background:repeating-linear-gradient(
+    90deg, transparent, transparent 80px,
+    rgba(181,105,42,0.015) 80px, rgba(181,105,42,0.015) 81px
+  );
+}
+.testi-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1.4rem; margin-top:5rem; position:relative; z-index:1;
+}
+.testi-card {
+  background:rgba(247,241,232,0.04);
+  border:1px solid rgba(181,105,42,0.12);
+  padding:2.5rem;
+  position:relative; overflow:hidden;
+  transition:all 0.4s ease;
+}
+.testi-card:hover {
+  background:rgba(247,241,232,0.07);
+  border-color:rgba(181,105,42,0.25);
+  transform:translateY(-3px);
+}
+.testi-quote-mark {
+  font-family:'Fraunces',serif; font-size:6rem; font-weight:200;
+  color:rgba(181,105,42,0.08); position:absolute;
+  top:-1rem; left:2rem; line-height:1;
+}
+.testi-stars { display:flex; gap:3px; margin-bottom:1.2rem; }
+.testi-star { color:var(--copper); font-size:0.72rem; }
+.testi-text {
+  font-size:0.8rem; line-height:2.1; font-style:italic;
+  color:rgba(247,241,232,0.55); margin-bottom:1.8rem;
+  position:relative; z-index:1;
+}
+.testi-author {
+  display:flex; align-items:center; gap:1rem;
+  padding-top:1.4rem; border-top:1px solid rgba(181,105,42,0.1);
+}
+.testi-avatar {
+  width:40px; height:40px; border-radius:50%;
+  background:var(--espresso-3); border:1px solid rgba(181,105,42,0.2);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Fraunces',serif; font-size:1rem; font-weight:300;
+  color:var(--copper-pale);
+}
+.testi-name { font-size:0.75rem; font-weight:600; color:var(--ivory); margin-bottom:0.2rem; }
+.testi-role { font-size:0.6rem; color:rgba(181,105,42,0.5); }
+
+/* ══════════════════════════════
+   CTA BAND
+══════════════════════════════ */
+.cta-band {
+  padding:100px 0; background:var(--copper);
+  position:relative; overflow:hidden; text-align:center;
+}
+.cta-band::before {
+  content:'A&P';
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  font-family:'Fraunces',serif; font-size:15vw; font-weight:200;
+  color:rgba(26,14,6,0.06); white-space:nowrap;
+  pointer-events:none; user-select:none;
+}
+.cta-inner { position:relative; z-index:2; }
+.cta-title {
+  font-family:'Fraunces',serif;
+  font-size:clamp(2rem,4vw,3.4rem); font-weight:200;
+  color:var(--ivory); margin-bottom:1rem; line-height:1.15;
+}
+.cta-title em { font-style:italic; font-weight:300; }
+.cta-sub { font-size:0.82rem; color:rgba(247,241,232,0.75); margin-bottom:3rem; max-width:480px; margin-left:auto; margin-right:auto; line-height:2; }
+.cta-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+.btn-d {
+  display:inline-flex; align-items:center; gap:12px;
+  padding:15px 34px;
+  background:var(--espresso); color:var(--ivory);
+  font-family:'Outfit',sans-serif;
+  font-size:0.68rem; font-weight:600; letter-spacing:0.15em;
+  text-transform:uppercase; text-decoration:none;
+  transition:all 0.35s ease;
+}
+.btn-d:hover { background:var(--espresso-2); }
+.btn-e {
+  display:inline-flex; align-items:center; gap:10px;
+  padding:14px 30px;
+  border:1.5px solid rgba(247,241,232,0.5); color:var(--ivory);
+  font-family:'Outfit',sans-serif;
+  font-size:0.68rem; font-weight:500; letter-spacing:0.15em;
+  text-transform:uppercase; text-decoration:none;
+  transition:all 0.35s ease;
+}
+.btn-e:hover { border-color:var(--ivory); background:rgba(247,241,232,0.1); }
+
+/* ══════════════════════════════
+   CONTACT FORM
+══════════════════════════════ */
+.contact { padding:130px 0; background:var(--ivory); }
+.contact-grid { display:grid; grid-template-columns:5fr 7fr; gap:7vw; }
+.c-info { }
+.c-desc { font-size:0.84rem; line-height:2.1; color:var(--text-2); margin-bottom:3rem; }
+.c-details { display:flex; flex-direction:column; gap:1.4rem; }
+.c-detail { display:flex; align-items:flex-start; gap:1.2rem; }
+.c-d-icon {
+  width:42px; height:42px; flex-shrink:0;
+  border:1px solid var(--border);
+  background:var(--ivory-2);
+  display:flex; align-items:center; justify-content:center;
+}
+.c-d-icon svg { width:17px; height:17px; stroke:var(--copper); fill:none; stroke-width:1.5; }
+.c-d-lbl { font-size:0.58rem; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:var(--text-3); margin-bottom:0.3rem; }
+.c-d-val { font-size:0.82rem; color:var(--espresso); }
+
+.c-form {
+  background:var(--espresso);
+  border:1px solid rgba(181,105,42,0.15);
+  padding:3.5rem;
+  position:relative;
+}
+.c-form::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, var(--copper), var(--copper-lt), transparent);
+}
+.c-form-title {
+  font-family:'Fraunces',serif; font-size:1.85rem; font-weight:200;
+  color:var(--ivory); margin-bottom:0.4rem;
+}
+.c-form-sub { font-size:0.72rem; color:rgba(247,241,232,0.4); margin-bottom:2.5rem; }
+.c-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; margin-bottom:1.1rem; }
+.c-field { display:flex; flex-direction:column; gap:0.45rem; }
+.c-field.full { grid-column:1/-1; }
+.c-lbl {
+  font-size:0.58rem; font-weight:600; letter-spacing:0.22em;
+  text-transform:uppercase; color:rgba(247,241,232,0.35);
+}
+.c-input, .c-select, .c-textarea {
+  background:rgba(247,241,232,0.05);
+  border:1px solid rgba(181,105,42,0.18);
+  color:var(--ivory);
+  font-family:'Outfit',sans-serif;
+  font-size:0.8rem; font-weight:300;
+  padding:13px 16px; outline:none; width:100%;
+  transition:border-color 0.3s ease;
+  -webkit-appearance:none;
+}
+.c-input::placeholder, .c-textarea::placeholder { color:rgba(247,241,232,0.2); }
+.c-input:focus, .c-select:focus, .c-textarea:focus { border-color:var(--copper); }
+.c-select {
+  cursor:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6' fill='%23B5692A'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 14px center;
+  padding-right:38px;
+}
+.c-select option { background:var(--espresso-2); }
+.c-textarea { resize:none; height:105px; }
+.c-consent { display:flex; align-items:flex-start; gap:10px; margin-bottom:2rem; }
+.c-consent input[type=checkbox] {
+  appearance:none; -webkit-appearance:none;
+  width:16px; height:16px; flex-shrink:0; margin-top:2px;
+  border:1px solid rgba(181,105,42,0.3); background:transparent;
+  cursor:none; position:relative; transition:all 0.2s;
+}
+.c-consent input:checked { background:var(--copper); border-color:var(--copper); }
+.c-consent input:checked::after { content:'✓'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:10px; color:var(--ivory); font-weight:700; }
+.c-consent label { font-size:0.67rem; line-height:1.8; color:rgba(247,241,232,0.4); }
+.c-consent label a { color:var(--copper-pale); }
+.c-submit {
+  width:100%; padding:16px;
+  background:var(--copper); border:none; cursor:none;
+  font-family:'Outfit',sans-serif;
+  font-size:0.68rem; font-weight:700; letter-spacing:0.22em;
+  text-transform:uppercase; color:var(--ivory);
+  transition:all 0.35s ease; position:relative; overflow:hidden;
+}
+.c-submit::before {
+  content:''; position:absolute; inset:0;
+  background:var(--copper-lt);
+  transform:scaleX(0); transform-origin:left;
+  transition:transform 0.35s ease;
+}
+.c-submit:hover::before { transform:scaleX(1); }
+.c-submit span { position:relative; z-index:1; }
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer { background:var(--espresso); border-top:1px solid rgba(181,105,42,0.15); }
+.foot-main {
+  max-width:1340px; margin:0 auto; padding:80px 5vw 60px;
+  display:grid; grid-template-columns:2.5fr 1fr 1fr 1fr; gap:5vw;
+}
+.foot-logo-main {
+  font-family:'Fraunces',serif; font-size:1.3rem; font-weight:200;
+  color:var(--ivory); letter-spacing:0.06em; margin-bottom:0.3rem;
+}
+.foot-logo-main em { font-style:italic; color:var(--copper-pale); }
+.foot-tagline { font-size:0.5rem; font-weight:600; letter-spacing:0.3em; text-transform:uppercase; color:rgba(247,241,232,0.25); margin-bottom:1.4rem; }
+.foot-about { font-size:0.74rem; line-height:2; color:rgba(247,241,232,0.3); max-width:290px; margin-bottom:2rem; }
+.foot-socials { display:flex; gap:0.8rem; }
+.fsoc {
+  width:35px; height:35px; border:1px solid rgba(181,105,42,0.2);
+  display:flex; align-items:center; justify-content:center;
+  text-decoration:none; color:rgba(247,241,232,0.35);
+  transition:all 0.3s;
+}
+.fsoc:hover { border-color:var(--copper); color:var(--copper-pale); background:rgba(181,105,42,0.05); }
+.fsoc svg { width:13px; height:13px; fill:currentColor; }
+.foot-col-title { font-size:0.6rem; font-weight:600; letter-spacing:0.28em; text-transform:uppercase; color:var(--copper); margin-bottom:1.4rem; }
+.foot-links { list-style:none; display:flex; flex-direction:column; gap:0.85rem; }
+.foot-links a { font-size:0.74rem; color:rgba(247,241,232,0.3); text-decoration:none; transition:color 0.3s; }
+.foot-links a:hover { color:var(--ivory); }
+.foot-bottom {
+  border-top:1px solid rgba(181,105,42,0.1);
+  padding:1.4rem 5vw;
+  max-width:1340px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+}
+.foot-copy { font-size:0.63rem; color:rgba(247,241,232,0.2); }
+.foot-copy em { color:rgba(181,105,42,0.6); font-style:normal; }
+.foot-legal { display:flex; gap:2rem; }
+.foot-legal a { font-size:0.6rem; color:rgba(247,241,232,0.2); text-decoration:none; transition:color 0.3s; }
+.foot-legal a:hover { color:var(--copper-pale); }
+
+/* Mobile nav overlay */
+.mob-nav {
+  display:none; position:fixed; inset:0;
+  background:var(--ivory); z-index:999;
+  flex-direction:column; align-items:center; justify-content:center; gap:2.2rem;
+}
+.mob-nav.open { display:flex; }
+.mob-nav a { font-family:'Fraunces',serif; font-size:2.2rem; font-weight:200; color:var(--espresso); text-decoration:none; transition:color 0.3s; }
+.mob-nav a:hover { color:var(--copper); }
+.mob-close { position:absolute; top:2rem; right:5vw; background:none; border:none; cursor:none; font-size:1.5rem; color:var(--text-3); font-family:'Outfit',sans-serif; }
+
+/* Toast */
+.toast {
+  position:fixed; bottom:2rem; right:2rem;
+  background:var(--espresso); border:1px solid var(--copper);
+  padding:1rem 1.5rem; z-index:9996;
+  display:none; align-items:center; gap:1rem; max-width:320px;
+}
+.toast.show { display:flex; animation:tUp 0.4s ease; }
+@keyframes tUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+.toast-ico { color:var(--copper); font-size:1.1rem; }
+.toast-txt { font-size:0.76rem; color:var(--ivory); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero { grid-template-columns:1fr; min-height:auto; }
+  .hero-right { display:none; }
+  .hero-left { padding:140px 8vw 6rem; min-height:100vh; }
+  .about-grid, .why-grid, .contact-grid, .foot-main { grid-template-columns:1fr; gap:3.5rem; }
+  .svc-grid { grid-template-columns:1fr 1fr; }
+  .proc-steps { grid-template-columns:1fr 1fr; }
+  .testi-grid { grid-template-columns:1fr 1fr; }
+  .foot-main { grid-template-columns:1fr 1fr; }
+  .why-sticky { position:static; }
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  .mkt-panel.on { grid-template-columns:1fr; }
+  .mkt-vis { display:none; }
+}
+@media(max-width:640px){
+  .svc-grid, .testi-grid, .proc-steps, .a-pillars, .mkt-metrics { grid-template-columns:1fr; }
+  .c-grid { grid-template-columns:1fr; }
+  .foot-main { grid-template-columns:1fr; }
+  .hero-stats-row { grid-template-columns:1fr; }
+  .hero-stat { border-right:none; border-bottom:1px solid var(--border); }
+  .svc-header-row { flex-direction:column; }
+  .cta-btns { flex-direction:column; align-items:center; }
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- ══ NAV ══ -->
+<nav id="nav">
+  <a href="#" class="logo-wrap">
+    <div class="logo-emblem">
+      <!-- Premium compass/pillar icon -->
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L12 22M7 6L17 6M7 18L17 18M9 2L9 22M15 2L15 22" stroke="#B5692A" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <div class="logo-main">AXIS <em>&</em> PILLAR</div>
+      <div class="logo-sub">Real Estate · UAE</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#markets">Markets</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact" class="nav-btn">Consult Now</a></li>
+  </ul>
+  <button class="hamburger" id="ham">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mob-nav" id="mob">
+  <button class="mob-close" id="mob-x">✕</button>
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#markets" onclick="closeMob()">Markets</a>
+  <a href="#why" onclick="closeMob()">Why Us</a>
+  <a href="#contact" onclick="closeMob()">Consultation</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-ornament">
+      <div class="hero-ornament-inner">UAE · PROPERTY · EXCELLENCE</div>
+    </div>
+    <div class="hero-eyebrow">
+      <div class="eyebrow-dash"></div>
+      <div class="eyebrow-label">Registered UAE Property Consultancy</div>
+    </div>
+    <h1 class="hero-heading">
+      Where Vision<br>Meets<br><em>Property</em>
+    </h1>
+    <p class="hero-sub">
+      Axis &amp; Pillar Real Estate delivers precision-engineered investment strategies, bespoke brokerage, and unrivalled market counsel for discerning investors across the UAE and beyond.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-a">
+        <span>Begin Your Journey</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#services" class="btn-b">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 8 12 12 14 14"/></svg>
+        <span>Our Services</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-right-top">
+      <!-- Architectural line-art SVG  -->
+      <div class="arch-art">
+        <svg viewBox="0 0 380 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Columns -->
+          <rect x="60"  y="80"  width="28" height="350" stroke="#B5692A" stroke-width="0.8" opacity="0.4"/>
+          <rect x="176" y="40"  width="28" height="390" stroke="#B5692A" stroke-width="0.8" opacity="0.6"/>
+          <rect x="292" y="80"  width="28" height="350" stroke="#B5692A" stroke-width="0.8" opacity="0.4"/>
+          <!-- Column caps -->
+          <rect x="50"  y="72"  width="48" height="10" stroke="#B5692A" stroke-width="0.8" opacity="0.4"/>
+          <rect x="166" y="32"  width="48" height="10" stroke="#B5692A" stroke-width="0.8" opacity="0.6"/>
+          <rect x="282" y="72"  width="48" height="10" stroke="#B5692A" stroke-width="0.8" opacity="0.4"/>
+          <!-- Column bases -->
+          <rect x="48"  y="428" width="52" height="8"  stroke="#B5692A" stroke-width="0.8" opacity="0.4"/>
+          <rect x="164" y="428" width="52" height="8"  stroke="#B5692A" stroke-width="0.8" opacity="0.6"/>
+          <rect x="280" y="428" width="52" height="8"  stroke="#B5692A" stroke-width="0.8" opacity="0.4"/>
+          <!-- Pediment -->
+          <polyline points="30,72 190,18 350,72" stroke="#B5692A" stroke-width="0.8" opacity="0.35"/>
+          <!-- Horizontal architrave -->
+          <line x1="30" y1="82" x2="350" y2="82" stroke="#B5692A" stroke-width="0.6" opacity="0.3"/>
+          <line x1="30" y1="436" x2="350" y2="436" stroke="#B5692A" stroke-width="0.6" opacity="0.3"/>
+          <!-- Inner detail lines -->
+          <line x1="62"  y1="100" x2="62"  y2="420" stroke="#B5692A" stroke-width="0.3" opacity="0.2" stroke-dasharray="4,8"/>
+          <line x1="80"  y1="100" x2="80"  y2="420" stroke="#B5692A" stroke-width="0.3" opacity="0.2" stroke-dasharray="4,8"/>
+          <line x1="178" y1="60"  x2="178" y2="420" stroke="#B5692A" stroke-width="0.3" opacity="0.25" stroke-dasharray="4,8"/>
+          <line x1="196" y1="60"  x2="196" y2="420" stroke="#B5692A" stroke-width="0.3" opacity="0.25" stroke-dasharray="4,8"/>
+          <line x1="294" y1="100" x2="294" y2="420" stroke="#B5692A" stroke-width="0.3" opacity="0.2" stroke-dasharray="4,8"/>
+          <line x1="312" y1="100" x2="312" y2="420" stroke="#B5692A" stroke-width="0.3" opacity="0.2" stroke-dasharray="4,8"/>
+          <!-- Decorative circle -->
+          <circle cx="190" cy="50" r="22" stroke="#B5692A" stroke-width="0.6" opacity="0.25"/>
+          <circle cx="190" cy="50" r="14" stroke="#B5692A" stroke-width="0.4" opacity="0.2"/>
+          <!-- A&P monogram hint -->
+          <text x="183" y="56" font-family="serif" font-size="12" fill="#B5692A" opacity="0.4" font-style="italic">a</text>
+        </svg>
+      </div>
+
+      <div class="hero-scroll-hint">
+        <div class="scroll-bar"></div>
+        <div class="scroll-lbl">Scroll</div>
+      </div>
+    </div>
+
+    <div class="hero-stats-row">
+      <div class="hero-stat reveal">
+        <div class="hero-stat-num">500<sup>+</sup></div>
+        <div class="hero-stat-label">Properties Closed</div>
+      </div>
+      <div class="hero-stat reveal d1">
+        <div class="hero-stat-num">AED 2B<sup>+</sup></div>
+        <div class="hero-stat-label">Portfolio Value</div>
+      </div>
+      <div class="hero-stat reveal d2">
+        <div class="hero-stat-num">30<sup>+</sup></div>
+        <div class="hero-stat-label">Nations Served</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TICKER ══ -->
+<div class="band">
+  <div class="band-track">
+    <div class="band-item">Dubai<span class="band-sep"></span></div>
+    <div class="band-item">Abu Dhabi<span class="band-sep"></span></div>
+    <div class="band-item">Investment Advisory<span class="band-sep"></span></div>
+    <div class="band-item">Off-Plan Specialists<span class="band-sep"></span></div>
+    <div class="band-item">Sharjah<span class="band-sep"></span></div>
+    <div class="band-item">Commercial Brokerage<span class="band-sep"></span></div>
+    <div class="band-item">RERA Certified<span class="band-sep"></span></div>
+    <div class="band-item">Market Consultation<span class="band-sep"></span></div>
+    <div class="band-item">International Investors<span class="band-sep"></span></div>
+    <div class="band-item">Dubai<span class="band-sep"></span></div>
+    <div class="band-item">Abu Dhabi<span class="band-sep"></span></div>
+    <div class="band-item">Investment Advisory<span class="band-sep"></span></div>
+    <div class="band-item">Off-Plan Specialists<span class="band-sep"></span></div>
+    <div class="band-item">Sharjah<span class="band-sep"></span></div>
+    <div class="band-item">Commercial Brokerage<span class="band-sep"></span></div>
+    <div class="band-item">RERA Certified<span class="band-sep"></span></div>
+    <div class="band-item">Market Consultation<span class="band-sep"></span></div>
+    <div class="band-item">International Investors<span class="band-sep"></span></div>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section class="about" id="about">
+  <div class="si">
+    <div class="about-grid">
+      <div class="about-vis reveal">
+        <div class="a-frame">
+          <div class="a-frame-border"></div>
+          <div class="a-frame-content">
+            <div class="a-cert">
+              <div class="a-cert-label">Regulatory Status</div>
+              <div class="a-cert-val">RERA Licensed Brokerage</div>
+            </div>
+            <div class="a-cert">
+              <div class="a-cert-label">Established</div>
+              <div class="a-cert-val">Dubai, UAE</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-bg-text">A&P</div>
+        <div class="bracket-tr"></div>
+        <div class="bracket-bl"></div>
+      </div>
+
+      <div class="about-copy">
+        <div class="sh reveal">
+          <div class="s-eye">
+            <div class="s-eye-line"></div>
+            <span class="s-eye-txt">About Us</span>
+          </div>
+          <h2 class="s-title">Anchored in Trust,<br><em>Driven by Results</em></h2>
+        </div>
+        <p class="a-body reveal d1"><strong>Axis &amp; Pillar Real Estate L.L.C S.O.C</strong> is a fully licensed UAE property consultancy, offering a rare combination of deep local expertise and global investment intelligence. We serve property buyers, portfolio investors, corporate clients, and international stakeholders across every major UAE market.</p>
+        <p class="a-body reveal d2">Our mandate is simple: provide <strong>clarity in a complex market</strong>, counsel that prioritises your interests, and the transactional expertise to execute with precision. Whether you seek residential luxury, commercial assets, or high-yield investment opportunities — we are your strategic anchor.</p>
+        <div class="a-pillars reveal d3">
+          <div class="a-pillar">
+            <div class="a-pillar-icon">
+              <!-- Market Intelligence icon -->
+              <svg viewBox="0 0 32 32" fill="none" stroke="#B5692A" stroke-width="1.2">
+                <path d="M4 26L10 18L15 22L22 12L28 16"/>
+                <circle cx="10" cy="18" r="1.5" fill="#B5692A"/>
+                <circle cx="15" cy="22" r="1.5" fill="#B5692A"/>
+                <circle cx="22" cy="12" r="1.5" fill="#B5692A"/>
+                <path d="M2 28H30" stroke-width="0.8" opacity="0.3"/>
+                <path d="M2 6V28" stroke-width="0.8" opacity="0.3"/>
+              </svg>
+            </div>
+            <div class="a-pillar-title">Market Intelligence</div>
+            <div class="a-pillar-sub">Real-time UAE data insight</div>
+          </div>
+          <div class="a-pillar">
+            <div class="a-pillar-icon">
+              <!-- Handshake / Client-First icon -->
+              <svg viewBox="0 0 32 32" fill="none" stroke="#B5692A" stroke-width="1.2">
+                <path d="M4 18l6-6 4 2 6-6 6 6"/>
+                <path d="M6 20c0 2 1.5 4 4 4s3-2 5-2 3 2 5 2 4-2 4-4"/>
+                <path d="M10 14v6M22 14v6"/>
+              </svg>
+            </div>
+            <div class="a-pillar-title">Client-First Mandate</div>
+            <div class="a-pillar-sub">Your goals, our strategy</div>
+          </div>
+          <div class="a-pillar">
+            <div class="a-pillar-icon">
+              <!-- Global Network icon -->
+              <svg viewBox="0 0 32 32" fill="none" stroke="#B5692A" stroke-width="1.2">
+                <circle cx="16" cy="16" r="12"/>
+                <ellipse cx="16" cy="16" rx="5" ry="12"/>
+                <path d="M4 16h24M4 10h24M4 22h24" stroke-width="0.8" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="a-pillar-title">Global Network</div>
+            <div class="a-pillar-sub">30+ nationalities served</div>
+          </div>
+          <div class="a-pillar">
+            <div class="a-pillar-icon">
+              <!-- Legal Compliance icon -->
+              <svg viewBox="0 0 32 32" fill="none" stroke="#B5692A" stroke-width="1.2">
+                <path d="M16 4L6 8v8c0 6 4.5 11 10 12 5.5-1 10-6 10-12V8L16 4z"/>
+                <path d="M11 16l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="a-pillar-title">Fully Compliant</div>
+            <div class="a-pillar-sub">RERA licensed &amp; regulated</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section class="services" id="services">
+  <div class="si">
+    <div class="svc-header-row">
+      <div class="sh" style="margin-bottom:0">
+        <div class="s-eye reveal">
+          <div class="s-eye-line"></div>
+          <span class="s-eye-txt">Core Services</span>
+        </div>
+        <h2 class="s-title reveal d1">End-to-End Property<br><em>Solutions</em></h2>
+      </div>
+      <a href="#contact" class="btn-a reveal d2" style="align-self:flex-end;white-space:nowrap;">
+        <span>All Services</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="svc-grid">
+      <!-- 1 -->
+      <div class="svc-card reveal">
+        <div class="svc-card-num">01</div>
+        <div class="svc-card-icon">
+          <!-- Home / keys icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="#B5692A" stroke-width="1.4">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+            <path d="M9 22V12h6v10"/>
+            <circle cx="16.5" cy="8.5" r="1.5" fill="#B5692A" opacity="0.4"/>
+          </svg>
+        </div>
+        <h3 class="svc-card-name">Property Buying &amp; Selling</h3>
+        <p class="svc-card-desc">Expert representation across the full transaction lifecycle. We negotiate, protect, and deliver exceptional outcomes for both buyers and sellers in every market segment.</p>
+        <a href="#contact" class="svc-link">Enquire <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- 2 -->
+      <div class="svc-card reveal d1">
+        <div class="svc-card-num">02</div>
+        <div class="svc-card-icon">
+          <!-- Handshake/contract icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="#B5692A" stroke-width="1.4">
+            <path d="M10.5 20.5L3 13c-.6-.6-.6-1.6 0-2.2L11 3c.6-.6 1.6-.6 2.2 0l8 8c.6.6.6 1.6 0 2.2l-3 3"/>
+            <path d="M14 16l-4 4-4-4 4-4 4 4z"/>
+            <path d="M9 7l2 2"/>
+          </svg>
+        </div>
+        <h3 class="svc-card-name">Real Estate Brokerage</h3>
+        <p class="svc-card-desc">Licensed brokerage services covering residential, commercial, and industrial assets. Every deal is handled with regulatory precision and fiduciary integrity.</p>
+        <a href="#contact" class="svc-link">Enquire <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- 3 -->
+      <div class="svc-card reveal d2">
+        <div class="svc-card-num">03</div>
+        <div class="svc-card-icon">
+          <!-- Growth/investment icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="#B5692A" stroke-width="1.4">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+            <polyline points="16 7 22 7 22 13"/>
+            <circle cx="8.5" cy="10.5" r="1.2" fill="#B5692A" opacity="0.5"/>
+            <circle cx="13.5" cy="15.5" r="1.2" fill="#B5692A" opacity="0.5"/>
+          </svg>
+        </div>
+        <h3 class="svc-card-name">Investment Advisory</h3>
+        <p class="svc-card-desc">Data-led investment strategy built on deep UAE market intelligence. We identify high-yield opportunities and structure portfolios engineered for optimal long-term performance.</p>
+        <a href="#contact" class="svc-link">Enquire <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- 4 -->
+      <div class="svc-card reveal">
+        <div class="svc-card-num">04</div>
+        <div class="svc-card-icon">
+          <!-- Management/settings icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="#B5692A" stroke-width="1.4">
+            <path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+          </svg>
+        </div>
+        <h3 class="svc-card-name">Property Management</h3>
+        <p class="svc-card-desc">Full-spectrum property management covering tenant screening, maintenance, rent collection, and compliance — allowing owners to enjoy passive income with complete peace of mind.</p>
+        <a href="#contact" class="svc-link">Enquire <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- 5 -->
+      <div class="svc-card reveal d1">
+        <div class="svc-card-num">05</div>
+        <div class="svc-card-icon">
+          <!-- Map/market icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="#B5692A" stroke-width="1.4">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+            <line x1="8" y1="2" x2="8" y2="18"/>
+            <line x1="16" y1="6" x2="16" y2="22"/>
+          </svg>
+        </div>
+        <h3 class="svc-card-name">Market Consultation</h3>
+        <p class="svc-card-desc">Detailed market intelligence, neighbourhood analysis, yield benchmarking, and price forecasting — the strategic insight you need before any major property decision.</p>
+        <a href="#contact" class="svc-link">Enquire <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- 6 -->
+      <div class="svc-card reveal d2">
+        <div class="svc-card-num">06</div>
+        <div class="svc-card-icon">
+          <!-- Globe/international icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="#B5692A" stroke-width="1.4">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 2a14.5 14.5 0 010 20M2 12h20"/>
+            <path d="M2 7h20M2 17h20" opacity="0.5"/>
+          </svg>
+        </div>
+        <h3 class="svc-card-name">International Investor Services</h3>
+        <p class="svc-card-desc">A tailored gateway for overseas investors entering the UAE. We handle legal onboarding, Golden Visa advisory, currency structuring, and complete transaction management remotely.</p>
+        <a href="#contact" class="svc-link">Enquire <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY US ══ -->
+<section class="why" id="why">
+  <div class="si">
+    <div class="why-grid">
+      <div class="why-sticky">
+        <div class="s-eye reveal" style="margin-bottom:1.4rem;">
+          <div class="s-eye-line"></div>
+          <span class="s-eye-txt">Why Axis &amp; Pillar</span>
+        </div>
+        <h2 class="s-title s-title-light reveal d1" style="margin-bottom:1.5rem;">The Standard<br>Others<br><em>Measure By</em></h2>
+        <p class="why-desc reveal d2">Our advisors don't sell properties — they build wealth strategies. Every client relationship is underpinned by discretion, accountability, and a long-term view of your financial future.</p>
+        <a href="#contact" class="btn-c reveal d3">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Start Working Together
+        </a>
+      </div>
+
+      <div class="why-feats">
+        <div class="why-feat reveal">
+          <div class="wf-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="wf-title">RERA-Licensed &amp; Fully Regulated</div>
+            <p class="wf-desc">Full compliance with Dubai Real Estate Regulatory Agency standards. Every transaction is legally protected, documented, and conducted with total regulatory transparency.</p>
+          </div>
+          <div class="wf-num">01</div>
+        </div>
+        <div class="why-feat reveal d1">
+          <div class="wf-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <div>
+            <div class="wf-title">Multi-Lingual Advisory Team</div>
+            <p class="wf-desc">Our consultants fluently serve clients in Arabic, English, Urdu, Hindi, Russian, French, and more — breaking language barriers for global investors at every step.</p>
+          </div>
+          <div class="wf-num">02</div>
+        </div>
+        <div class="why-feat reveal d2">
+          <div class="wf-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div>
+            <div class="wf-title">Exclusive Developer Access</div>
+            <p class="wf-desc">Direct partnerships with UAE's leading developers — Emaar, Nakheel, Aldar, DAMAC, Sobha — granting clients priority pre-launch access and exclusive pricing structures.</p>
+          </div>
+          <div class="wf-num">03</div>
+        </div>
+        <div class="why-feat reveal d3">
+          <div class="wf-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          </div>
+          <div>
+            <div class="wf-title">360° Transaction Management</div>
+            <p class="wf-desc">From initial consultation and property sourcing through SPA signing, DLD registration, and key handover — every milestone is managed in-house with zero outsourcing.</p>
+          </div>
+          <div class="wf-num">04</div>
+        </div>
+        <div class="why-feat reveal d4">
+          <div class="wf-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.07 10.8 19.79 19.79 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.9.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="wf-title">Lifelong Client Relationships</div>
+            <p class="wf-desc">Our service doesn't end at handover. We provide ongoing portfolio reviews, re-sale advisory, rental management, and market updates to protect your investment for years to come.</p>
+          </div>
+          <div class="wf-num">05</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MARKETS ══ -->
+<section class="markets" id="markets">
+  <div class="si">
+    <div class="sh reveal">
+      <div class="s-eye"><div class="s-eye-line"></div><span class="s-eye-txt">Our Markets</span></div>
+      <h2 class="s-title">Deep Expertise Across<br><em>Every Emirate</em></h2>
+    </div>
+    <div class="mkt-tabs">
+      <button class="mkt-tab on" data-p="d">Dubai</button>
+      <button class="mkt-tab" data-p="a">Abu Dhabi</button>
+      <button class="mkt-tab" data-p="s">Sharjah & Northern</button>
+      <button class="mkt-tab" data-p="o">Off-Plan</button>
+    </div>
+    <div>
+      <!-- Dubai -->
+      <div class="mkt-panel on" id="p-d">
+        <div class="mkt-info reveal">
+          <h3 class="mkt-title">Dubai — The World's<br>Investment Magnet</h3>
+          <p class="mkt-desc">Dubai continues to attract record global capital with its iconic skyline, zero income tax, Golden Visa incentives, and world-class infrastructure. From Downtown to Dubai Marina, Palm Jumeirah to DIFC — we navigate every district with unmatched insider knowledge.</p>
+          <div class="mkt-metrics">
+            <div class="mkt-metric"><div class="mkt-val">8–12%</div><div class="mkt-lbl">Avg Rental Yield</div></div>
+            <div class="mkt-metric"><div class="mkt-val">AED 2.1M</div><div class="mkt-lbl">Avg Prime Price</div></div>
+            <div class="mkt-metric"><div class="mkt-val">40K+</div><div class="mkt-lbl">Annual Transactions</div></div>
+          </div>
+        </div>
+        <div class="mkt-vis">
+          <div class="mkt-vis-art">
+            <svg viewBox="0 0 200 280" fill="none">
+              <rect x="85" y="10"  width="30" height="250" stroke="#C97F42" stroke-width="1"/>
+              <rect x="50" y="80"  width="25" height="180" stroke="#C97F42" stroke-width="0.8" opacity="0.6"/>
+              <rect x="125" y="90" width="25" height="170" stroke="#C97F42" stroke-width="0.8" opacity="0.6"/>
+              <rect x="20"  y="130" width="20" height="130" stroke="#C97F42" stroke-width="0.6" opacity="0.4"/>
+              <rect x="160" y="120" width="20" height="140" stroke="#C97F42" stroke-width="0.6" opacity="0.4"/>
+              <line x1="0" y1="260" x2="200" y2="260" stroke="#C97F42" stroke-width="0.5" opacity="0.3"/>
+              <path d="M70 10 L100 0 L130 10" stroke="#C97F42" stroke-width="0.8" opacity="0.5"/>
+            </svg>
+          </div>
+          <div class="mkt-vis-label">
+            <div class="mkt-vis-lbl-t">Dubai Prime Locations</div>
+            <div class="mkt-vis-lbl-s">Downtown · Palm · DIFC · Marina · Business Bay · JVC</div>
+          </div>
+        </div>
+      </div>
+      <!-- Abu Dhabi -->
+      <div class="mkt-panel" id="p-a">
+        <div class="mkt-info reveal">
+          <h3 class="mkt-title">Abu Dhabi — Sovereign<br>Capital Stability</h3>
+          <p class="mkt-desc">The UAE's political and economic capital offers sovereign-backed stability and long-term value appreciation. Saadiyat Island, Yas Island, and Al Reem represent the pinnacle of waterfront luxury and connected urban living.</p>
+          <div class="mkt-metrics">
+            <div class="mkt-metric"><div class="mkt-val">6–10%</div><div class="mkt-lbl">Avg Rental Yield</div></div>
+            <div class="mkt-metric"><div class="mkt-val">AED 1.8M</div><div class="mkt-lbl">Avg Prime Price</div></div>
+            <div class="mkt-metric"><div class="mkt-val">15K+</div><div class="mkt-lbl">Annual Transactions</div></div>
+          </div>
+        </div>
+        <div class="mkt-vis">
+          <div class="mkt-vis-art"><svg viewBox="0 0 200 280" fill="none"><rect x="80" y="40" width="40" height="220" stroke="#C97F42" stroke-width="1"/><rect x="40" y="90" width="30" height="170" stroke="#C97F42" stroke-width="0.8" opacity="0.6"/><rect x="130" y="100" width="30" height="160" stroke="#C97F42" stroke-width="0.8" opacity="0.6"/><path d="M60 40 L100 20 L140 40" stroke="#C97F42" stroke-width="0.8"/><line x1="0" y1="260" x2="200" y2="260" stroke="#C97F42" stroke-width="0.5" opacity="0.3"/></svg></div>
+          <div class="mkt-vis-label">
+            <div class="mkt-vis-lbl-t">Abu Dhabi Key Areas</div>
+            <div class="mkt-vis-lbl-s">Saadiyat · Yas · Al Reem · Corniche · Masdar</div>
+          </div>
+        </div>
+      </div>
+      <!-- Sharjah -->
+      <div class="mkt-panel" id="p-s">
+        <div class="mkt-info reveal">
+          <h3 class="mkt-title">Sharjah & Northern<br>Emirates — Value Markets</h3>
+          <p class="mkt-desc">For yield-focused investors, the northern emirates offer compelling entry prices, strong rental demand, and steadily appreciating asset values. Ras Al Khaimah's luxury resort pipeline and Ajman's affordability make them priority emerging markets.</p>
+          <div class="mkt-metrics">
+            <div class="mkt-metric"><div class="mkt-val">7–9%</div><div class="mkt-lbl">Avg Rental Yield</div></div>
+            <div class="mkt-metric"><div class="mkt-val">AED 800K</div><div class="mkt-lbl">Avg Property Value</div></div>
+            <div class="mkt-metric"><div class="mkt-val">6K+</div><div class="mkt-lbl">Annual Transactions</div></div>
+          </div>
+        </div>
+        <div class="mkt-vis">
+          <div class="mkt-vis-art"><svg viewBox="0 0 200 280" fill="none"><rect x="90" y="60" width="20" height="200" stroke="#C97F42" stroke-width="1"/><rect x="50" y="100" width="30" height="160" stroke="#C97F42" stroke-width="0.8" opacity="0.6"/><rect x="120" y="110" width="30" height="150" stroke="#C97F42" stroke-width="0.8" opacity="0.6"/><rect x="20" y="150" width="20" height="110" stroke="#C97F42" stroke-width="0.6" opacity="0.4"/><rect x="160" y="140" width="20" height="120" stroke="#C97F42" stroke-width="0.6" opacity="0.4"/><line x1="0" y1="260" x2="200" y2="260" stroke="#C97F42" stroke-width="0.5" opacity="0.3"/></svg></div>
+          <div class="mkt-vis-label">
+            <div class="mkt-vis-lbl-t">Northern Emirates</div>
+            <div class="mkt-vis-lbl-s">Sharjah · Ajman · RAK · Fujairah · UAQ</div>
+          </div>
+        </div>
+      </div>
+      <!-- Off-Plan -->
+      <div class="mkt-panel" id="p-o">
+        <div class="mkt-info reveal">
+          <h3 class="mkt-title">Off-Plan — Early-Mover<br>Capital Advantage</h3>
+          <p class="mkt-desc">Off-plan investment in the UAE offers exceptional capital appreciation, flexible developer payment plans, and first-mover pricing advantages. Our direct developer partnerships secure exclusive pre-launch allocations unavailable to the general market.</p>
+          <div class="mkt-metrics">
+            <div class="mkt-metric"><div class="mkt-val">20–30%</div><div class="mkt-lbl">Avg Capital Gain</div></div>
+            <div class="mkt-metric"><div class="mkt-val">60/40</div><div class="mkt-lbl">Typical Payment Plan</div></div>
+            <div class="mkt-metric"><div class="mkt-val">50+</div><div class="mkt-lbl">Developer Partners</div></div>
+          </div>
+        </div>
+        <div class="mkt-vis">
+          <div class="mkt-vis-art"><svg viewBox="0 0 200 280" fill="none"><rect x="70" y="30" width="60" height="230" stroke="#C97F42" stroke-width="1" stroke-dasharray="6,4"/><rect x="30" y="80" width="30" height="180" stroke="#C97F42" stroke-width="0.8" stroke-dasharray="4,4" opacity="0.6"/><rect x="140" y="90" width="30" height="170" stroke="#C97F42" stroke-width="0.8" stroke-dasharray="4,4" opacity="0.6"/><path d="M50 30L100 10L150 30" stroke="#C97F42" stroke-width="0.8"/><line x1="0" y1="260" x2="200" y2="260" stroke="#C97F42" stroke-width="0.5" opacity="0.3"/><circle cx="100" cy="140" r="20" stroke="#C97F42" stroke-width="0.6" opacity="0.3" stroke-dasharray="4,4"/></svg></div>
+          <div class="mkt-vis-label">
+            <div class="mkt-vis-lbl-t">Developer Partners</div>
+            <div class="mkt-vis-lbl-s">Emaar · Nakheel · Aldar · DAMAC · Sobha · Meraas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROCESS ══ -->
+<section class="process">
+  <div class="si">
+    <div class="sh reveal" style="text-align:center;">
+      <div class="s-eye" style="justify-content:center;"><div class="s-eye-line"></div><span class="s-eye-txt">Our Process</span><div class="s-eye-line"></div></div>
+      <h2 class="s-title">Four Steps to <em>Your</em> Property</h2>
+    </div>
+    <div class="proc-steps">
+      <div class="proc-step reveal">
+        <div class="proc-num">I</div>
+        <div class="proc-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <div class="proc-title">Discovery Consultation</div>
+        <p class="proc-desc">A complimentary session to understand your goals, timeline, budget, and risk appetite. Fully confidential, zero obligation.</p>
+      </div>
+      <div class="proc-step reveal d1">
+        <div class="proc-num">II</div>
+        <div class="proc-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+        </div>
+        <div class="proc-title">Curated Shortlist</div>
+        <p class="proc-desc">A bespoke property shortlist with full market analysis, projected ROI, and comparative yield data presented clearly and concisely.</p>
+      </div>
+      <div class="proc-step reveal d2">
+        <div class="proc-num">III</div>
+        <div class="proc-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <div class="proc-title">Negotiation &amp; Due Diligence</div>
+        <p class="proc-desc">We negotiate on your behalf, conduct exhaustive legal due diligence, review all contracts, and coordinate with all stakeholders for a seamless deal.</p>
+      </div>
+      <div class="proc-step reveal d3">
+        <div class="proc-num">IV</div>
+        <div class="proc-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="proc-title">Completion &amp; Aftercare</div>
+        <p class="proc-desc">DLD registration, title deed issuance, key handover — and beyond. We remain your trusted advisor for the lifetime of your investment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="testi">
+  <div class="si">
+    <div class="sh reveal" style="text-align:center;">
+      <div class="s-eye" style="justify-content:center;"><div class="s-eye-line"></div><span class="s-eye-txt">Client Testimonials</span><div class="s-eye-line"></div></div>
+      <h2 class="s-title s-title-light">Trusted Across <em>30+ Nations</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-quote-mark">"</div>
+        <div class="testi-stars"><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span></div>
+        <p class="testi-text">"Axis &amp; Pillar completely transformed my approach to UAE real estate. Their strategic guidance secured three Business Bay investments at terms I wouldn't have achieved independently."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div><div class="testi-name">Ahmed Al Farsi</div><div class="testi-role">Portfolio Investor · Abu Dhabi</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal d1">
+        <div class="testi-quote-mark">"</div>
+        <div class="testi-stars"><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span></div>
+        <p class="testi-text">"As a London-based buyer, I was concerned about navigating the UAE remotely. The team made every step transparent and effortless. Exceptional professionalism from start to handover."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div><div class="testi-name">Sarah Thornton</div><div class="testi-role">International Buyer · United Kingdom</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal d2">
+        <div class="testi-quote-mark">"</div>
+        <div class="testi-stars"><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span></div>
+        <p class="testi-text">"We engaged Axis &amp; Pillar for a commercial portfolio acquisition worth AED 45M. Their due diligence was immaculate, the timeline was honoured, and the returns exceeded projections."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div><div class="testi-name">Mikhail Petrov</div><div class="testi-role">Commercial Investor · Russia</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BAND ══ -->
+<section class="cta-band">
+  <div class="si cta-inner">
+    <div class="s-eye reveal" style="justify-content:center;margin-bottom:1.5rem;">
+      <div class="s-eye-line" style="background:rgba(247,241,232,0.4)"></div>
+      <span class="s-eye-txt" style="color:rgba(247,241,232,0.8)">Limited Consultation Slots</span>
+      <div class="s-eye-line" style="background:rgba(247,241,232,0.4)"></div>
+    </div>
+    <h2 class="cta-title reveal">Your UAE Property Story<br><em>Starts With One Call</em></h2>
+    <p class="cta-sub reveal d1">Book a complimentary 30-minute consultation with a senior advisor. Pure expert counsel, completely free, entirely confidential.</p>
+    <div class="cta-btns reveal d2">
+      <a href="#contact" class="btn-d">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Book Free Consultation
+      </a>
+      <a href="tel:+97100000000" class="btn-e">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Call Us Now
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section class="contact" id="contact">
+  <div class="si">
+    <div class="contact-grid">
+      <div class="c-info">
+        <div class="s-eye reveal"><div class="s-eye-line"></div><span class="s-eye-txt">Get In Touch</span></div>
+        <h2 class="s-title reveal d1" style="margin-bottom:1.4rem;">Let's Discuss<br>Your <em>Goals</em></h2>
+        <p class="c-desc reveal d2">Whether you're buying your first investment, growing a portfolio, or entering the UAE market for the first time — our senior consultants are ready to help.</p>
+        <div class="c-details reveal d3">
+          <div class="c-detail">
+            <div class="c-d-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div><div class="c-d-lbl">Office</div><div class="c-d-val">Dubai, United Arab Emirates</div></div>
+          </div>
+          <div class="c-detail">
+            <div class="c-d-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.9.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div><div class="c-d-lbl">Phone</div><div class="c-d-val">+971 X XXX XXXX</div></div>
+          </div>
+          <div class="c-detail">
+            <div class="c-d-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div><div class="c-d-lbl">Email</div><div class="c-d-val">info@axisandpillar.ae</div></div>
+          </div>
+          <div class="c-detail">
+            <div class="c-d-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div><div class="c-d-lbl">Hours</div><div class="c-d-val">Monday – Saturday · 9 AM – 7 PM GST</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="c-form reveal d2">
+        <div class="c-form-title">Request a Consultation</div>
+        <div class="c-form-sub">A senior advisor will respond within 24 hours.</div>
+        <div class="c-grid">
+          <div class="c-field"><label class="c-lbl">First Name *</label><input type="text" class="c-input" placeholder="First name" id="fn"></div>
+          <div class="c-field"><label class="c-lbl">Last Name *</label><input type="text" class="c-input" placeholder="Last name" id="ln"></div>
+          <div class="c-field"><label class="c-lbl">Email Address *</label><input type="email" class="c-input" placeholder="you@email.com" id="em"></div>
+          <div class="c-field"><label class="c-lbl">Phone / WhatsApp</label><input type="tel" class="c-input" placeholder="+971 XX XXX XXXX" id="ph"></div>
+          <div class="c-field full"><label class="c-lbl">Service Interested In</label>
+            <select class="c-select" id="sv">
+              <option value="" disabled selected>Select a service…</option>
+              <option>Buying a Property</option>
+              <option>Selling a Property</option>
+              <option>Investment Advisory</option>
+              <option>Off-Plan Investment</option>
+              <option>Property Management</option>
+              <option>Market Consultation</option>
+              <option>International Investor Services</option>
+            </select>
+          </div>
+          <div class="c-field full"><label class="c-lbl">Budget Range (AED)</label>
+            <select class="c-select" id="bg">
+              <option value="" disabled selected>Select budget range…</option>
+              <option>Under 500,000</option>
+              <option>500K – 1,000,000</option>
+              <option>1M – 3,000,000</option>
+              <option>3M – 10,000,000</option>
+              <option>10,000,000+</option>
+            </select>
+          </div>
+          <div class="c-field full"><label class="c-lbl">Your Message</label><textarea class="c-textarea" placeholder="Tell us about your property goals…" id="msg"></textarea></div>
+        </div>
+        <div class="c-consent">
+          <input type="checkbox" id="ck">
+          <label for="ck">I consent to Axis &amp; Pillar Real Estate contacting me with property information. View our <a href="#">Privacy Policy</a>.</label>
+        </div>
+        <button class="c-submit" onclick="sub()"><span>Submit Enquiry →</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="foot-main">
+    <div>
+      <div class="foot-logo-main">AXIS <em>&</em> PILLAR</div>
+      <div class="foot-tagline">Real Estate L.L.C S.O.C · Dubai, UAE</div>
+      <p class="foot-about">A premium UAE real estate brokerage and property consultancy delivering strategic investment solutions and bespoke advisory across the Emirates and to global investors worldwide.</p>
+      <div class="foot-socials">
+        <a class="fsoc" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a class="fsoc" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a class="fsoc" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></a>
+        <a class="fsoc" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <div class="foot-col-title">Services</div>
+      <ul class="foot-links">
+        <li><a href="#services">Buying &amp; Selling</a></li>
+        <li><a href="#services">Brokerage</a></li>
+        <li><a href="#services">Investment Advisory</a></li>
+        <li><a href="#services">Property Management</a></li>
+        <li><a href="#services">Market Consultation</a></li>
+        <li><a href="#services">International Investors</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-col-title">Markets</div>
+      <ul class="foot-links">
+        <li><a href="#markets">Dubai</a></li>
+        <li><a href="#markets">Abu Dhabi</a></li>
+        <li><a href="#markets">Sharjah</a></li>
+        <li><a href="#markets">Ras Al Khaimah</a></li>
+        <li><a href="#markets">Ajman</a></li>
+        <li><a href="#markets">Off-Plan</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-col-title">Company</div>
+      <ul class="foot-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#testimonials">Client Stories</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">RERA License</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-copy">© 2025 <em>Axis &amp; Pillar Real Estate L.L.C S.O.C</em> · All Rights Reserved · Licensed in the UAE</div>
+    <div class="foot-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">
+  <span class="toast-ico">✓</span>
+  <span class="toast-txt">Enquiry received — we'll be in touch within 24 hours.</span>
+</div>
+
+<script>
+/* ── CURSOR ── */
+const cur = document.getElementById('cur');
+const ring = document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => {
+  mx=e.clientX; my=e.clientY;
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+});
+(function tick() {
+  rx+=(mx-rx)*0.1; ry+=(my-ry)*0.1;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(tick);
+})();
+document.querySelectorAll('a,button,.svc-card,.a-pillar,.why-feat,.testi-card,.proc-step,.hero-stat').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.classList.add('big');ring.classList.add('big');});
+  el.addEventListener('mouseleave',()=>{cur.classList.remove('big');ring.classList.remove('big');});
+});
+
+/* ── NAV SCROLL ── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('up', scrollY > 60));
+
+/* ── MOBILE NAV ── */
+document.getElementById('ham').addEventListener('click', () => document.getElementById('mob').classList.add('open'));
+document.getElementById('mob-x').addEventListener('click', closeMob);
+function closeMob() { document.getElementById('mob').classList.remove('open'); }
+
+/* ── REVEAL ON SCROLL ── */
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); ro.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+/* ── MARKET TABS ── */
+document.querySelectorAll('.mkt-tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.mkt-tab').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.mkt-panel').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on');
+    const p = document.getElementById('p-'+t.dataset.p);
+    if(p){ p.classList.add('on'); p.querySelectorAll('.reveal').forEach(el=>{ el.classList.remove('on'); setTimeout(()=>el.classList.add('on'),50); }); }
+  });
+});
+
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth',block:'start'}); }
+  });
+});
+
+/* ── FORM SUBMIT ── */
+function sub() {
+  const fn=document.getElementById('fn').value.trim();
+  const em=document.getElementById('em').value.trim();
+  const ck=document.getElementById('ck').checked;
+  if(!fn){ document.getElementById('fn').style.borderColor='#a05'; return; }
+  if(!em){ document.getElementById('em').style.borderColor='#a05'; return; }
+  if(!ck){ return; }
+  const toast=document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),5000);
+  ['fn','ln','em','ph','msg'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('sv').selectedIndex=0;
+  document.getElementById('bg').selectedIndex=0;
+  document.getElementById('ck').checked=false;
+}
+
+/* ── HERO PARALLAX ── */
+window.addEventListener('scroll', () => {
+  const hl = document.querySelector('.hero-left');
+  if(hl && scrollY < innerHeight) hl.style.transform=`translateY(${scrollY*0.15}px)`;
+});
+</script>
+</body>
+</html>
